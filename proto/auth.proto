@@ -1,0 +1,83 @@
+// proto/auth.proto
+
+syntax = "proto3";
+
+package auth;
+
+option go_package = "github.com/username/stretus-auth-service/proto";
+
+// Login
+message LoginRequest {
+    string username = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    string access_token  = 1;
+    string refresh_token = 2;
+    int32  expires_in    = 3;
+    string token_type    = 4;
+}
+
+// Register
+message RegisterRequest {
+    string username = 1;
+    string email    = 2;
+    string password = 3;
+}
+
+message RegisterResponse {
+    string message = 1;
+    string user_id = 2;
+}
+
+// Verify Token
+message VerifyTokenRequest {
+    string token = 1;
+}
+
+message VerifyTokenResponse {
+    string          user_id     = 1;
+    string          username    = 2;
+    string          email       = 3;
+    repeated string permissions = 4;
+    bool            valid       = 5;
+}
+
+// Refresh Token
+message RefreshTokenRequest {
+    string refresh_token = 1;
+}
+
+message RefreshTokenResponse {
+    string access_token  = 1;
+    string refresh_token = 2;
+    int32  expires_in    = 3;
+}
+
+// Logout
+message LogoutRequest {
+    string refresh_token = 1;
+}
+
+message LogoutResponse {
+    string message = 1;
+}
+
+// Service
+service AuthService {
+    rpc Login(LoginRequest)
+        returns (LoginResponse);
+
+    rpc Register(RegisterRequest)
+        returns (RegisterResponse);
+
+    rpc VerifyToken(VerifyTokenRequest)
+        returns (VerifyTokenResponse);
+
+    rpc RefreshToken(RefreshTokenRequest)
+        returns (RefreshTokenResponse);
+
+    rpc Logout(LogoutRequest)
+        returns (LogoutResponse);
+}
